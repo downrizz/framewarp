@@ -1,0 +1,9 @@
+{
+	"key.framewarp.toggle": "Toggle frame generation",
+	"key.framewarp.dump": "Save debug frames",
+	"key.category.framewarp.framewarp": "FrameWarp",
+	"framewarp.mode.off": "FrameWarp: frame generation off",
+	"framewarp.mode.extrapolate": "FrameWarp: extrapolation on",
+	"framewarp.mode.interpolate": "FrameWarp: interpolation on",
+	"framewarp.mode.hybrid": "FrameWarp: hybrid on"
+}

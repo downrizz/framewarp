@@ -2,7 +2,15 @@
 	"required": true,
 	"package": "dev.framewarp.fabric.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": [
+		"CameraMixin",
+		"DebugEntryFpsMixin",
+		"FramerateLimiterAccessor",
+		"GameRendererMixin",
+		"LevelRendererMixin",
+		"MinecraftMixin",
+		"SkyRendererMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	}
