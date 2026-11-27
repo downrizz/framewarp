@@ -9,8 +9,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Minecraft.class)
 abstract class MinecraftMixin {
@@ -37,13 +35,5 @@ abstract class MinecraftMixin {
 			this.windowSurfaceNeedsReconfiguring = true;
 		}
 		original.call(framerateLimit);
-	}
-
-	@Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;render()V"))
-	private void framewarp$checkFrameLimit(boolean advanceGameTime, CallbackInfo ci) {
-		// shortcut: frame gen only runs inside the vanilla limiter; auto-cap to half the refresh rate once that exists.
-		if (((Minecraft) (Object) this).options.framerateLimit().get() >= 260) {
-			FrameWarpRenderer.INSTANCE.warnNoFrameLimit();
-		}
 	}
 }

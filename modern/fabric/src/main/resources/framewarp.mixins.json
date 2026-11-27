@@ -5,6 +5,7 @@
 	"client": [
 		"CameraMixin",
 		"DebugEntryFpsMixin",
+		"FramerateLimitTrackerMixin",
 		"FramerateLimiterAccessor",
 		"GameRendererMixin",
 		"LevelRendererMixin",

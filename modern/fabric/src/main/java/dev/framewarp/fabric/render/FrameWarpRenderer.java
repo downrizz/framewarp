@@ -3,6 +3,7 @@ package dev.framewarp.fabric.render;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.VideoMode;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
@@ -313,12 +314,38 @@ public final class FrameWarpRenderer {
 
 	// ---- Minecraft.renderFrame() hook ----
 
-	/** Vanilla only runs the frame limiter when Max Framerate is below "Unlimited". */
-	public void warnNoFrameLimit() {
-		if (enabled() && !warnedNoLimit) {
-			warnedNoLimit = true;
-			LOGGER.info("Frame generation needs a Max Framerate limit; with Unlimited there is no gap between frames to fill");
+	/**
+	 * Frame gen fills the limiter's wait between real frames, so it needs a limit. Cap real FPS at refresh / 2 so
+	 * real + generated frames exactly fill the monitor; a lower user or AFK limit still wins.
+	 */
+	public int capFramerateLimit(int limit) {
+		if (!enabled()) {
+			return limit;
 		}
+		int refresh = refreshRate();
+		if (refresh <= 0) {
+			if (!warnedNoLimit) {
+				warnedNoLimit = true;
+				LOGGER.info("Could not read the monitor refresh rate; set Max Framerate manually for frame generation");
+			}
+			return limit;
+		}
+		// shortcut: divides by 2 because only one frame is generated per real frame; use the multiplier once 3x/4x exist.
+		return Math.min(limit, Math.max(1, refresh / 2));
+	}
+
+	private int cachedRefreshRate;
+	private long refreshRateReadNs;
+
+	/** Monitor refresh rate in Hz, re-read once a second (it changes when the window moves to another monitor). */
+	private int refreshRate() {
+		long now = System.nanoTime();
+		if (refreshRateReadNs == 0L || now - refreshRateReadNs > 1_000_000_000L) {
+			refreshRateReadNs = now;
+			VideoMode mode = Minecraft.getInstance().getWindow().getActiveVideoMode();
+			cachedRefreshRate = mode == null ? 0 : Math.round(mode.getRefreshRate());
+		}
+		return cachedRefreshRate;
 	}
 
 	/**
