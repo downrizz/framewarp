@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "framewarp",
+	"version": "${version}",
+	"name": "FrameWarp",
+	"description": "Frame generation (extrapolation, interpolation, hybrid) and upscaling for Minecraft.",
+	"authors": [],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.framewarp.fabric.FrameWarpFabric"
+		]
+	},
+	"mixins": [
+		"framewarp.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"breaks": {
+		"vulkanmod": "*"
+	}
+}

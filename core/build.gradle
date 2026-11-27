@@ -1,0 +1,22 @@
+plugins {
+	id 'java-library'
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	// Java 8 bytecode: 1.8.9 and 1.12.2 run on Java 8.
+	options.release = 8
+	options.compilerArgs << '-Xlint:-options'
+}
+
+test {
+	useJUnitPlatform()
+}

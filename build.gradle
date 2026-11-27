@@ -1,0 +1,4 @@
+subprojects {
+	group = rootProject.maven_group
+	version = rootProject.mod_version
+}
